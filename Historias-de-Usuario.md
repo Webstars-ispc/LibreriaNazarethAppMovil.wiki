@@ -1,0 +1,1 @@
+En el siguiente documento detallamos las historias de usuario a realizar [Historias de Usuario](https://docs.google.com/spreadsheets/d/1JCww-gqYX3SBSly5PFU9pb_MlIogbImz/edit?usp=drive_link&ouid=110424013422519258081&rtpof=true&sd=true)
