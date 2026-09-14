@@ -4,7 +4,7 @@ main (versiones entregadas al profesor / producción --> version 1.0.0)
   │
   └── develop (integración continua de TODAS las funcionalidades del sprint actual)
          │
-         └── feature/historia-de-usuario-N (ramas individuales por cada HU)
+         └── nombreapellido (claudiafarias)
          │
          └── fix/descripcion (para modificacion se usan fix, improve, refactor, chore)
          │
