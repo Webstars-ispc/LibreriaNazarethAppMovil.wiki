@@ -4,7 +4,9 @@
 
 Aplicación móvil Android nativa para la gestión de inventario y ventas de la Librería Nazareth. Permite a los trabajadores registrar productos, buscar por nombre o código de barras, filtrar por rubro y marca, y gestionar el catálogo de productos.
 
-**Repositorio:** [GitHub - LibreriaNazarethAppMovil](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil.git)
+### Repositorios:
+**App Movil Android** [GitHub - LibreriaNazarethAppMovil](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil.git)  
+**Backend App y Web** [Github - LibreriaNazareth-Backend](https://github.com/Webstars-ispc/LibreriaNazareth-Backend)  
 
 ---
 
@@ -16,9 +18,8 @@ Aplicación móvil Android nativa para la gestión de inventario y ventas de la 
 | Login con usuario y contraseña | ✅ Implementado |
 | Pantalla de bienvenida | ✅ Implementado |
 | Formulario de catálogo de productos | ✅ Implementado |
-| Lista de productos | ❌ Pendiente |
-| Detalle de producto | ❌ Pendiente |
-| Búsqueda y filtros | ❌ Pendiente |
+| Lista de productos | ✅ Implementado  |
+| Búsqueda de producto | ✅ Implementado |
 | Escaneo de código de barras | ❌ Pendiente |
 | Conexión a backend | ❌ Pendiente |
 
