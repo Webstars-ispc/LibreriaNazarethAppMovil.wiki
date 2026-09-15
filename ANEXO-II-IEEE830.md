@@ -1,1 +1,0 @@
- Capturas de las Activitys (diseño - print screen) https://drive.google.com/drive/folders/1t2NPtxzHBApVQ0tbiXWH-HwVz8PSz1zo?usp=drive_link
