@@ -1,4 +1,4 @@
-# Estructura de Branches 
+# 1. Estructura de Branches 
 ```
 main (versiones entregadas al profesor / producción --> version 1.0.0)
   │
@@ -20,7 +20,7 @@ main (versiones entregadas al profesor / producción --> version 1.0.0)
 | chore/ | `chore/actualizar-node` | Actualizar dependencias o documentación |
 
 
-# Flujo de trabajo Diario 
+# 2. Flujo de trabajo Diario 
 **Antes de empezar a trabajar en el codigo (apenas abris VS Code para realizar tu tarea)**  
 ```
 git checkout develop
@@ -54,3 +54,10 @@ git push origin mi-rama
 | `delete` | Borrar algo | `delete: imports no usados` |
 | `docs` | Actualizar documentación | `docs: agregar diagrama de base de datos` |
 | `revert` | Deshacer un commit anterior | `revert: volver login anterior` |
+
+# 4. Kanban Projects
+Puede ver nuestro flujo de trabajo en el Kanban de nuestro proyecto, donde subimos las Issues con las siguiente categorias:  
+**US** : Historia de Usuario  
+**TK-US00** : Subissue realacionada a una Historia de Usuario  
+**TK** : Tareas en general     
+[Kaban/Projects de Github](https://github.com/orgs/Webstars-ispc/projects/3/views/1)
