@@ -1,0 +1,1 @@
+## Documentación extra para contribuir en el progreso del proyecto.
