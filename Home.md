@@ -1,40 +1,50 @@
 # Librería Nazareth - App Móvil
 
 ## Descripción del Proyecto
+Aplicación móvil Android nativa para la gestión de inventario, ventas y equipo de la Librería Nazareth. Permite a los trabajadores registrar productos, buscar por nombre o código de barras, filtrar por rubro y marca, gestionar catálogo completo (CRUD) y administrar usuarios (solo Admin).
 
-Aplicación móvil Android nativa para la gestión de inventario y ventas de la Librería Nazareth. Permite a los trabajadores registrar productos, buscar por nombre o código de barras, filtrar por rubro y marca, y gestionar el catálogo de productos.
-
-### Repositorios:
-**App Movil Android** [GitHub - LibreriaNazarethAppMovil](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil.git)  
-**Backend App y Web** [Github - LibreriaNazareth-Backend](https://github.com/Webstars-ispc/LibreriaNazareth-Backend)  
+**Repositorios:**
+- App Móvil Android: [GitHub - LibreriaNazarethAppMovil](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil)
+- Backend App y Web: [GitHub - LibreriaNazareth-Backend](https://github.com/Webstars-ispc/LibreriaNazareth-Backend)
 
 ---
 
-## Funcionalidades Implementadas
+## Funcionalidades Implementadas (Sprint 1 + 2)
 
-| Funcionalidad | Estado |
-|---------------|--------|
-| Splash de presentación | ✅ Implementado |
-| Login con usuario y contraseña | ✅ Implementado |
-| Pantalla de bienvenida | ✅ Implementado |
-| Formulario de catálogo de productos | ✅ Implementado |
-| Lista de productos | ✅ Implementado  |
-| Búsqueda de producto | ✅ Implementado |
-| Escaneo de código de barras | ❌ Pendiente |
-| Conexión a backend | ❌ Pendiente |
+| Funcionalidad | Estado | Detalle |
+|---------------|--------|---------|
+| Splash de presentación | ✅ | 2.5s con logo |
+| Login con usuario y contraseña | ✅ | Validación + JWT |
+| **Modo Invitado** | ✅ | Acceso sin credenciales (solo lectura catálogo) |
+| Pantalla de bienvenida (Main) | ✅ | Menú 2x3 + Bottom Nav |
+| **Catálogo - Lista productos** | ✅ | RecyclerView + paginación + búsqueda temps real |
+| **Catálogo - Búsqueda por nombre** | ✅ | Debounce 500ms |
+| **Catálogo - Escaneo código barras** | ✅ | ZXing en lista y formulario |
+| **Catálogo - Filtros rubro/marca** | ✅ | Spinners cargados desde API |
+| **Catálogo - CRUD completo** | ✅ | Crear, Leer, Editar, Eliminar con API |
+| **Catálogo - Validaciones formulario** | ✅ | Precio venta ≥ costo, stock ≥ 0, campos obligatorios |
+| **Gestión Usuarios (Admin)** | ✅ | CRUD usuarios, roles Empleado/Admin, búsqueda |
+| **Cerrar sesión en Configuración** | ✅ | Diálogo confirmación, limpia token |
+| **Bottom Navigation temático** | ✅ | Dorado/oscuro coherente con app |
+| Conexión a Backend (Django) | ✅ | Retrofit + Gson + AuthInterceptor |
+| Autenticación JWT | ✅ | Login, Access/Refresh tokens, TokenManager |
 
 ---
 
 ## Stack Tecnológico
 
 | Capa | Tecnología | Versión |
-|------|-----------|---------|
+|------|------------|---------|
 | Lenguaje | Java | 17 |
 | SDK Android | Android SDK | API 34 (mínimo 24) |
-| Build System | Gradle | 8.1.0 |
+| Build System | Gradle | 8.14.5 (wrapper) |
 | UI Framework | Material Components | 1.11.0 |
 | Layout | ConstraintLayout | 2.1.4 |
-| Tema | MaterialComponents.DayNight | Dark |
+| Navegación | Activities + BottomNavigationView | - |
+| RecyclerView | AndroidX RecyclerView | 1.3.2 |
+| Red | Retrofit2 + OkHttp3 + Gson | 2.11.0 / 4.12.0 |
+| Escáner | ZXing Android Embedded | 4.3.0 |
+| Tema | MaterialComponents.DayNight | Dark custom |
 | Control de versiones | Git / GitHub | - |
 
 ---
@@ -42,13 +52,18 @@ Aplicación móvil Android nativa para la gestión de inventario y ventas de la 
 ## Arquitectura de la App
 
 ```
-SplashActivity (2.5 segundos)
+SplashActivity (2.5s)
        ↓
-LoginActivity (usuario + contraseña)
+LoginActivity (credenciales / modo invitado)
        ↓
-MainActivity (bienvenida)
+MainActivity (menú 2x3 + Bottom Nav 4 tabs)
        ↓
-FormularioCatalogoActivity (registro de producto)
+├── CatalogoActivity (lista + búsqueda + paginación + FAB)
+│   └── FormularioCatalogoActivity (CRUD producto + escáner)
+├── UsuariosActivity (solo Admin - lista + búsqueda + FAB)
+│   └── FormularioUsuarioActivity (CRUD usuario + validaciones)
+├── ConfiguracionActivity (ajustes + cerrar sesión)
+└── ContactoActivity
 ```
 
 ---
@@ -57,43 +72,69 @@ FormularioCatalogoActivity (registro de producto)
 
 | Activity | Layout | Descripción |
 |----------|--------|-------------|
-| SplashActivity | activity_splash.xml | Pantalla de inicio con logo, nombre y subtítulo. Espera 2.5 segundos antes de continuar. |
-| LoginActivity | activity_login.xml | Formulario de inicio de sesión con campos de usuario y contraseña, y botón "INGRESAR". |
-| MainActivity | activity_main.xml | Pantalla de bienvenida que muestra el nombre del usuario. |
-| FormularioCatalogoActivity | activity_formulario_catalogo.xml | Formulario completo para agregar productos con 8 campos: nombre, descripción, código de barras, rubro, marca, precio costo, precio venta y stock. |
+| SplashActivity | activity_splash.xml | Logo + subtítulo, 2.5s auto-navega |
+| LoginActivity | activity_login.xml | Email/Password + "Entrar como invitado" |
+| MainActivity | activity_main.xml | Bienvenida + Grid 2x3 (Catálogo, Agregar, Config, Contacto, Usuarios) + Bottom Nav |
+| CatalogoActivity | activity_catalogo.xml | RecyclerView productos + búsqueda + escáner + paginación + FAB |
+| FormularioCatalogoActivity | activity_formulario_catalogo.xml | 8 campos + 2 spinners (rubro/marca API) + validaciones + escáner |
+| UsuariosActivity | activity_usuarios.xml | RecyclerView usuarios (Admin) + búsqueda + FAB |
+| FormularioUsuarioActivity | activity_formulario_usuario.xml | Usuario/Email/Pass/Rol + validaciones (pass opcional en edición) |
+| ConfiguracionActivity | activity_configuracion.xml | Switches notificaciones/oscuro + Idioma + Versión + **Cerrar sesión** |
+| ContactoActivity | activity_contacto.xml | Info contacto/soporte |
 
 ---
 
 ## Estructura del Proyecto
 
 ```
-lnazareth/
+LibreriaNazarethAppMovil/
 ├── app/
 │   ├── build.gradle
-│   ├── src/main/
-│   │   ├── AndroidManifest.xml
-│   │   ├── java/com/example/librerianazareth/
-│   │   │   ├── SplashActivity.java
-│   │   │   ├── LoginActivity.java
-│   │   │   ├── MainActivity.java
-│   │   │   └── FormularioCatalogoActivity.java
-│   │   └── res/
-│   │       ├── layout/
-│   │       │   ├── activity_splash.xml
-│   │       │   ├── activity_login.xml
-│   │       │   ├── activity_main.xml
-│   │       │   └── activity_formulario_catalogo.xml
-│   │       ├── drawable/
-│   │       │   ├── boton_redondeado.xml
-│   │       │   ├── input_fondo.xml
-│   │       │   └── logo_splash.xml
-│   │       └── values/
-│   │           ├── colors.xml
-│   │           ├── strings.xml
-│   │           └── themes.xml
-├── build.gradle
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/example/librerianazareth/
+│       │   ├── BaseActivity.java
+│       │   ├── SplashActivity.java
+│       │   ├── LoginActivity.java
+│       │   ├── MainActivity.java
+│       │   ├── CatalogoActivity.java
+│       │   ├── FormularioCatalogoActivity.java
+│       │   ├── UsuariosActivity.java
+│       │   ├── FormularioUsuarioActivity.java
+│       │   ├── ConfiguracionActivity.java
+│       │   ├── ContactoActivity.java
+│       │   ├── CaptureActivityPortrait.java
+│       │   ├── adapter/
+│       │   │   ├── ProductoAdapter.java
+│       │   │   └── UsuarioAdapter.java
+│       │   └── data/
+│       │       ├── ApiService.java          # 15 endpoints REST
+│       │       ├── RetrofitClient.java      # Singleton + AuthInterceptor
+│       │       ├── AuthInterceptor.java     # JWT Bearer automático
+│       │       ├── NetworkConstants.java
+│       │       ├── local/
+│       │       │   └── TokenManager.java    # SharedPreferences tokens
+│       │       └── model/
+│       │           ├── LoginRequest.java
+│       │           ├── LoginResponse.java
+│       │           ├── Producto.java
+│       │           ├── ProductoResponse.java
+│       │           ├── Rubro.java
+│       │           ├── Marca.java
+│       │           ├── Usuario.java
+│       │           ├── UsuarioResponse.java
+│       │           └── RegisterRequest.java
+│       └── res/
+│           ├── layout/ (11 XMLs)
+│           ├── menu/bottom_nav_menu.xml
+│           ├── color/bottom_nav_selector.xml
+│           ├── drawable/ (8 XMLs)
+│           └── values/ (strings, colors, themes)
+├── build.gradle (AGP 8.1.0, JDK 17)
+├── gradle.properties (JDK 17, AndroidX, suppressCompileSdk)
 ├── settings.gradle
-└── .gitignore
+├── .gitignore
+└── wiki/ (documentación testing + seguridad)
 ```
 
 ---
@@ -102,35 +143,95 @@ lnazareth/
 
 | Requisito | Versión | Cómo verificar |
 |-----------|---------|----------------|
-| Android Studio | Coralina o superior | Ayuda → Acerca de |
-| JDK | 17 | `java -version` |
+| Android Studio | Koala / Ladybug+ | Ayuda → Acerca de |
+| JDK | 17 (Eclipse Adoptium) | `java -version` |
 | Android SDK | API 34 | SDK Manager |
-| Gradle | 8.1.0 | `gradle --version` |
+| Gradle | 8.14.5 (wrapper) | `./gradlew --version` |
 
 ### Pasos para compilar
-1. Clonar el repositorio
+1. Clonar repositorio
 2. Abrir en Android Studio
-3. Sincronizar Gradle
-4. Ejecutar en emulador o dispositivo físico
+3. **File → Sync Project with Gradle Files**
+4. **Build → Make Project** (Ctrl+F9)
+5. Ejecutar en emulador/dispositivo físico
+
+### Variables de entorno (`local.properties`)
+```properties
+API_BASE_URL=http://10.0.2.2:8000/  # IP host desde emulador
+sdk.dir=C\:\\Users\\...\\AppData\\Local\\Android\\Sdk
+```
 
 ---
 
-## Estado Actual y Pendientes
+## API Endpoints Implementados
 
-### Completado
-- Splash de presentación
-- Login básico (validación vacío/no vacío)
-- Menú principal con bienvenida
-- Formulario de catálogo con spinners
+### Autenticación
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/api/auth/login/` | Login email/password → access + refresh |
 
-### Pendiente (según README)
-- Lista de productos (ListaCatalogoActivity)
-- Detalle de producto (DetalleProductoActivity)
-- Conexión a backend Django
-- Autenticación JWT
-- Escaneo de código de barras
-- Búsqueda por nombre y código
-- Filtros por rubro y marca
+### Productos
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/productos/?page=&search=` | Lista paginada + búsqueda |
+| POST | `/api/productos/` | Crear producto |
+| GET | `/api/productos/{id}/` | Detalle producto |
+| PUT | `/api/productos/{id}/` | Actualizar producto |
+| DELETE | `/api/productos/{id}/` | Eliminar producto |
+
+### Rubros / Marcas
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/rubros/` | Lista rubros (para spinner) |
+| GET | `/api/marcas/` | Lista marcas (para spinner) |
+
+### Usuarios (Admin)
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/usuarios/?page=&search=` | Lista paginada + búsqueda |
+| POST | `/api/usuarios/` | Crear usuario (RegisterRequest) |
+| GET | `/api/usuarios/{id}/` | Detalle usuario |
+| PUT | `/api/usuarios/{id}/` | Actualizar usuario |
+| DELETE | `/api/usuarios/{id}/` | Eliminar usuario |
+
+---
+
+## Sprint 2 - Novedades Destacadas
+
+### 🆕 Modo Invitado
+- Acceso sin credenciales desde Login
+- Ve catálogo completo (lectura)
+- **No ve**: Usuarios, Agregar producto, Editar/Eliminar
+- Sale desde Configuración → "Salir del modo invitado"
+
+### 🆕 Gestión de Equipo (Solo Admin)
+- CRUD usuarios desde "Gestión de Equipo"
+- Roles: **Empleado** / **Administrador**
+- Validaciones: email, pass ≥8, user ≥3
+- Pass opcional en edición
+
+### 🆕 Cerrar Sesión en Configuración
+- Movido de Main a Configuración
+- Diálogo confirmación diferenciado (User vs Invitado)
+- Limpia token + redirige a Login (CLEAR_TASK)
+
+### 🆕 Bottom Navigation Temático
+- Fondo `fondo_card` (azul oscuro)
+- Activo: **Dorado** `#D2A047`
+- Inactivo: `texto_menu_subtitulo` gris azulado
+- Coherente con tema Material Dark custom
+
+---
+
+## Testing y Seguridad (En progreso)
+
+| Área | Estado | Wiki |
+|------|--------|------|
+| Testing Exploratorio | ⏳ Mañana | [Testing-Evidencias](Testing-Evidencias-y-Resultados) |
+| Testing Regresión | ⏳ Mañana | [Checklist-Regresion](Checklist-Regresion) |
+| Testing Estrés | ⏳ Mañana | - |
+| Caso Ciberseguridad | 📝 Documentado | [Testing-Caso-Ciberseguridad](Testing-Caso-Ciberseguridad) |
+| Políticas Seguridad | 📝 Documentado | [Politicas-de-Seguridad](Politicas-de-Seguridad) |
 
 ---
 
@@ -139,11 +240,14 @@ lnazareth/
 | Nombre | Rol |
 |--------|-----|
 | Claudia Del Pilar Farias | Scrum Master |
-| Anabella Lujan Medrano | Desarrollador |
+| **Anabella Lujan Medrano** | Desarrollador |
 | Sofia Gimena Ledesma | Desarrollador |
-| Franco Agustin Trivini De Ejalde | Desarrollador |
 | Jesica Analia Aramayo | Desarrollador |
 
 ---
 
-*Proyecto desarrollado con fines académicos.*
+## Próximos Pasos (Sprint 2)
+
+- [ ] Testing completo + evidencias a Wiki
+- [ ] Resolver issues de seguridad críticos (HTTPS, rate limiting, EncryptedSharedPreferences)
+- [ ] Reportes / Dashboard
