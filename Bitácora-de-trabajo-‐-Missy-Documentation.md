@@ -13,5 +13,6 @@ Dejamos todos los enlaces de todos los documentos colaborativos que tenemos como
 [Casos de Prueba](https://docs.google.com/spreadsheets/d/1DGtWXxexB-Unw5-6WcByApjisNjhSKI-/edit?usp=sharing&rtpof=true&sd=true)  
 
 ## Documentación extra para contribuir en el progreso del proyecto.
-https://drive.google.com/drive/folders/1jQzvedY-9cOTJnYUv9boAmTjRzePQYSh?usp=sharing
+[Evidencias Trabajo en equipo](https://drive.google.com/drive/folders/1jQzvedY-9cOTJnYUv9boAmTjRzePQYSh?usp=sharing)   
+[Auditoria del proyecto app-movil Backend y Frontend](https://docs.google.com/document/d/1OOKqgnfQVtJB632y2aUOwtxeW2bNn78E1i0UFSzYHmE/edit?tab=t.pp5lzylmpgz9)  
 
