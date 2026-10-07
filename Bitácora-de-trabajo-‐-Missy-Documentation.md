@@ -14,5 +14,7 @@ Dejamos todos los enlaces de todos los documentos colaborativos que tenemos como
 
 ## Documentación extra para contribuir en el progreso del proyecto.
 [Evidencias Trabajo en equipo](https://drive.google.com/drive/folders/1jQzvedY-9cOTJnYUv9boAmTjRzePQYSh?usp=sharing)   
-[Auditoria del proyecto app-movil Backend y Frontend](https://docs.google.com/document/d/1OOKqgnfQVtJB632y2aUOwtxeW2bNn78E1i0UFSzYHmE/edit?tab=t.pp5lzylmpgz9)  
+[Auditoria Backend](https://docs.google.com/document/d/1OOKqgnfQVtJB632y2aUOwtxeW2bNn78E1i0UFSzYHmE/edit?tab=t.0)    
+[Auditoria Frontend](https://docs.google.com/document/d/1OOKqgnfQVtJB632y2aUOwtxeW2bNn78E1i0UFSzYHmE/edit?tab=t.ty3l0o7okema#heading=h.vd492x7iuzif)  
+[Division de tareas/correciones](https://docs.google.com/document/d/1OOKqgnfQVtJB632y2aUOwtxeW2bNn78E1i0UFSzYHmE/edit?tab=t.pp5lzylmpgz9)  
 
