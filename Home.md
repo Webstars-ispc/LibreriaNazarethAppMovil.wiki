@@ -15,6 +15,7 @@ Aplicación móvil Android nativa para la gestión de inventario, ventas y equip
 |---------------|--------|---------|
 | Splash de presentación | ✅ | 2.5s con logo + validación de token |
 | Login con usuario y contraseña | ✅ | Validación + JWT |
+| **Registro de usuarios (público)** | ✅  | Auto-login con tokens JWT (POST /api/auth/register/) |
 | **Modo Invitado** | ✅ | Acceso sin credenciales (solo lectura catálogo) |
 | Pantalla de bienvenida (Main) | ✅ | Menú 2x3 + Bottom Nav |
 | **Catálogo - Lista productos** | ✅ | RecyclerView + paginación + búsqueda en tiempo real |
