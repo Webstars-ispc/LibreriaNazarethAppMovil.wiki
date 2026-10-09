@@ -245,6 +245,44 @@ Todas las credenciales se leen desde variables de entorno (`.env`) usando `os.ge
 - [x] Usuario sin rol admin → 403 en `/api/ventas/`
 - [x] Token se limpia al logout
 
+## Caso de Prueba de Ciberseguridad: TC-SEC-01
+
+### Tokens JWT guardados cifrados en el dispositivo
+
+**Objetivo**: Verificar que la app móvil almacena los tokens JWT en SharedPreferences cifradas (EncryptedSharedPreferences, AES256-GCM) y no en texto plano.
+
+**Clasificación**: Prueba de almacenamiento seguro | Severidad: Crítica | OWASP A08:2021 - Software and Data Integrity Failures
+
+### Pasos de Prueba
+
+| Paso | Acción | Resultado Esperado | Estado |
+|------|--------|--------------------|--------|
+| 1 | Iniciar sesión en la app con credenciales válidas | Login OK + se guardan access y refresh token | ✅ |
+| 2 | `adb exec-out run-as com.ispc.librerianazareth ls shared_prefs/` | Existe el archivo `auth_prefs.xml` | ✅ |
+| 3 | `adb exec-out run-as com.ispc.librerianazareth cat shared_prefs/auth_prefs.xml` | El archivo se abre y muestra las claves | ✅ |
+| 4 | Inspeccionar el valor de `access_token` en el archivo | El valor está **cifrado** (no legible en texto plano) | ✅ |
+
+### Resultado Obtenido
+
+La app actual (`com.ispc.librerianazareth`, con EncryptedSharedPreferences) almacena los tokens de forma cifrada:
+```
+<map>
+    <string name="AXBDLkV+Soz+mX1smGGhoVPOjMvRSZCZWA==">AXh4aFJGPUQwMByAnDsZOVR5bMED...base64 cifrado...</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a90179c1f33b36...</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">12880179b6e674e3...</string>
+</map>
+```
+
+### Evidencia
+
+![Captura auth_prefs.xml cifrado](https://i.postimg.cc/d14D5BtC/2026-10-09-(14).png)
+
+### Criterios de Aceptación
+
+- [x] Los valores de los tokens no son legibles en el archivo
+- [x] Los nombres de las claves están cifrados (EncryptedSharedPreferences)
+- [x] El archivo solo es accesible vía `run-as` (usuarios con permiso)
+
 ---
 
 ## Conclusiones y Recomendaciones
