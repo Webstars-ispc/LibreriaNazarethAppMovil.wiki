@@ -1,124 +1,240 @@
-# Análisis de proyecto Web
+# Ciberseguridad — Librería Nazareth (App Móvil)
 
-Como equipo de desarrollo evaluamos la situación actual de nuestro Backend creado para la aplicación web, teniendo en cuenta los principios de Ciberseguridad aprendidos en estas semanas. Dejamos el documento acá:
-[Documento Análisis Ciberseguridad](https://docs.google.com/document/d/1pJw1gRF8hohDMWyIpVghrFl33tv-2ilD/edit?usp=sharing&ouid=100361167252536005806&rtpof=true&sd=true)
+## 1. Plan de Seguridad (Sprint 1)
 
-# Plan de seguridad
+Como equipo de desarrollo evaluamos la situación del Backend creado para la aplicación web, teniendo en cuenta los principios de Ciberseguridad aprendidos.
 
-Nuestro Plan de Seguridad establece las políticas, controles y buenas prácticas para proteger la información del proyecto incluyendo: datos de usuarios, código fuente, bases de datos, APIs y la infraestructura asociada.
+* [Documento Análisis Ciberseguridad](https://docs.google.com/document/d/1pJw1gRF8hohDMWyIpVghrFl33tv-2ilD/edit?usp=sharing&ouid=100361167252536005806&rtpof=true&sd=true)
+* [Plan de seguridad - Libreria Nazareth](https://docs.google.com/document/d/17-b_JR7D_-09cEDWjcyPYoD5K7b_Va3JWkfUSs6Qayg/edit?usp=sharing)
 
-Se basa en los principios de la Tríada CIA (Confidencialidad, Integridad y Disponibilidad) y en las buenas prácticas recomendadas por el curso "Introducción a la Ciberseguridad" de Cisco Networking Academy.
+**Alcance:** aplicación móvil (frontend y backend), base de datos, repositorio de código (GitHub), comunicaciones (API, red) y dispositivos de usuarios.
 
-El alcance incluye:
-* Aplicación móvil (frontend y backend)
-* Base de datos
-* Repositorio de código (GitHub)
-* Comunicaciones (API, red)
-* Dispositivos de los desarrolladores y usuarios
+### Metodología: del requerimiento a la política
 
-[Plan de seguridad - Libreria Nazareth](https://docs.google.com/document/d/17-b_JR7D_-09cEDWjcyPYoD5K7b_Va3JWkfUSs6Qayg/edit?usp=sharing)
-
----
-
-## Políticas de Seguridad - Librería Nazareth App Móvil
-
-### Metodología
-
-| Requerimiento Usuario | Política No Solicitada pero Esencial | Justificación (Buena Práctica) |
-|----------------------|--------------------------------------|--------------------------------|
-| **R01: Login con email/password** | **Política de contraseñas fuertes** (mín 8 chars, mayúscula, número, especial) | Previene credential stuffing, brute force |
-| | **Rate limiting en login** (máx 5 intentos/15 min) | Mitiga ataques de fuerza bruta |
-| | **Bloqueo temporal de cuenta** tras 5 fallos | Protege contra enumeración de usuarios |
-| | **Hash PBKDF2/bcrypt/Argon2** (nunca texto plano) | Estándar OWASP, protege si BD filtrada |
-| **R02: JWT para sesión** | **Expiración access token ≤ 1 hora** | Ventana corta si token robado |
-| | **Refresh token rotativo + revocable** | Detecta uso concurrente (token theft) |
-| | **Tokens solo HTTPS + Secure + HttpOnly** | Previene XSS/MITM |
-| | **Blacklist/refresh token revocation en logout** | Invalida sesión real en servidor |
-| **R03: CRUD Productos (Admin)** | **Validación estricta servidor** (nunca confiar en cliente) | Inyección SQL/NoSQL, XSS almacenado |
+| Requerimiento de Usuario | Política No Solicitada pero Esencial | Justificación (Buena Práctica) |
+|--------------------------|--------------------------------------|--------------------------------|
+| **R01: Login con email/password** | **Política de contraseñas fuertes** (mín 8 chars, letra, número, especial) | Previene credential stuffing y brute force |
+| | **Hash PBKDF2** (nunca texto plano) | Estándar OWASP; protege si la BD se filtra |
+| | **Logging de intentos fallidos** | Detección de fuerza bruta y auditoría |
+| **R02: JWT para sesión** | **Expiración access token ≤ 1 hora** | Ventana corta si el token es robado |
+| | **Refresh token rotativo** | Detecta uso concurrente (token theft) |
+| | **Tokens en almacenamiento cifrado** (EncryptedSharedPreferences) | Protege ante dispositivo rooted |
+| **R03: CRUD Productos (Admin)** | **Validación estricta en servidor** (nunca confiar en el cliente) | Inyección / datos inválidos |
 | | **Autorización por rol en cada endpoint** (no solo UI) | Broken Access Control (A01) |
-| | **Sanitización inputs** (nombre, descripción, código) | Previene stored XSS |
-| | **Límites de tamaño payload** (ej. 5MB) | Previene DoS por payloads grandes |
-| **R04: Gestión Usuarios (Admin)** | **Mismo hash PBKDF2 para passwords** | Consistencia seguridad |
 | | **No exponer password en respuestas GET** | Information leakage |
-| | **Auditoría: log quién creó/editó/eliminó** | Trazabilidad, compliance |
-| | **No auto-asignación de rol Admin** | Escalada de privilegios |
-| **R05: Catálogo público (Invitado)** | **Rate limiting público** (ej. 100 req/min/IP) | Previene scraping/DoS |
-| | **Paginación obligatoria** (máx 10 items/página) | Evita memory exhaustion |
-| | **Headers de seguridad** (CSP, HSTS, X-Frame-Options) | Hardening HTTP |
-| **R06: Comunicación API** | **Solo HTTPS en producción** (HSTS preload) | MITM, sniffing |
-| | **Certificate pinning** (opcional móvil) | Previene certs fraudulentos |
-| | **CORS restrictivo** (solo dominios permitidos) | CSRF, data exfiltration |
-| **R07: Almacenamiento local** | **No guardar tokens en SharedPreferences plano** (usa EncryptedSharedPreferences) | Extracción en rooted devices |
-| | **No logs sensibles** (tokens, passwords, PII) | Filtración en logcat/crashlytics |
-| **R08: General** | **Headers seguridad**: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin` | Defense in depth |
-| | **Dependencias actualizadas** (SCA: OWASP Dependency Check) | Vulnerabilidades conocidas (CVE) |
-| | **Secrets management** (no hardcodear API keys, BD passwords) | Supply chain security |
-| | **Logging de seguridad** (login fallido, acceso denegado, cambios rol) | Detección incidentes, auditoría |
-| | **Plan de respuesta a incidentes** (runbook) | Reduce MTTR |
+| **R04: Gestión Usuarios (Admin)** | **No auto-asignación de rol Admin** | Escalada de privilegios |
+| | **Auditoría: log de alta/edición/eliminación** | Trazabilidad y compliance |
+| **R06: Comunicación API** | **Solo HTTPS + TLS 1.2/1.3 + certificate pinning** | MITM, sniffing, certificados fraudulentos |
+| | **CORS restrictivo** | CSRF y exfiltración de datos |
+| **R08: General** | **Gestión de secretos** (`.env`, nunca en el código) | Supply chain security |
+| | **Logging de seguridad** (login fallido, acceso denegado) | Detección de incidentes, auditoría |
+| | **No backup / cleartext bloqueado / ofuscación (minify)** | Protección de datos locales |
 
 ---
 
-## Matriz de Cobertura
+## 2. Políticas de Seguridad actualizadas: frecuencia y responsables
 
-| Política | Implementada App | Implementada Backend | Pendiente | Responsable |
-|----------|------------------|---------------------|-----------|-------------|
-| Contraseñas fuertes (validación cliente) | ✅ | ✅ | | Mobile/Backend |
-| Rate limiting login | ❌ | ❌ | 🔴 | Backend |
-| Hash PBKDF2/bcrypt | N/A | ✅ | | Backend |
-| JWT expiración ≤1 hora | N/A | ✅ | | Backend |
-| Refresh token rotativo + blacklist | N/A | ✅ | | Backend |
-| HTTPS only + HSTS | ✅ | ✅ | | DevOps/Backend |
-| Validación servidor estricta | ✅ | ✅ | | Backend |
-| Autorización por rol endpoint | ✅ (UI) | ✅ | | Backend |
-| Sanitización inputs | ⚠️ Parcial | ⚠️ Parcial | 🟡 | Mobile/Backend |
-| No exponer passwords en GET | ✅ | ✅ | | Backend |
-| Auditoría cambios usuarios | ❌ | ❌ | 🔴 | Backend |
-| Rate limiting público | ❌ | ❌ | 🔴 | Backend |
-| Headers seguridad HTTP | N/A | ✅ | | Backend/DevOps |
-| EncryptedSharedPreferences | ❌ (SharedPreferences normal) | N/A | 🔴 | Mobile |
-| No logs sensibles | ⚠️ (revisar) | ⚠️ (revisar) | 🟡 | Mobile/Backend |
-| Dependency scanning | ❌ | ❌ | 🔴 | DevOps |
-| Secrets management | ✅ (local.properties) | ✅ (.env) | | DevOps |
-| Logging seguridad | ❌ | ❌ | 🔴 | Backend |
-| Incident response plan | ❌ | ❌ | 🔴 | Equipo |
+Cada política indica **cada cuánto se revisa** (por monitoreo, pruebas o auditoría) y **quién es responsable** de esa revisión.
 
-**Leyenda**: ✅ Hecho | ⚠️ Parcial/Revisar | ❌ No implementado | 🔴 Crítico | 🟡 Importante | ⬜ Pendiente verificación
+| # | Política | Qué protege | Estado | Frecuencia de revisión | Responsable de revisión |
+|---|----------|-------------|--------|------------------------|--------------------------|
+| P1 | **Contraseñas robustas** | Cuentas de usuario | ✅ | Pruebas automáticas en cada build + revisión antes de merge a `main` | Ana (QA) |
+| P2 | **Gestión de secretos** | Claves, tokens, credenciales | ✅ | Auditoría antes de cada merge a `main` | Todo el equipo, revisión final Scrum Master (Claudia) |
+| P3 | **Autenticación JWT** | Sesión e identidad | ✅ | Revisión por sprint | Jesica |
+| P4 | **Autorización por roles (RBAC)** | Acceso a funciones administrativas | ✅ | Revisión por sprint | Jesica |
+| P5 | **Control de sesiones** | Sesiones activas y expiración | ✅ | Revisión por sprint | Jesica |
+| P6 | **SSL/TLS + pinning** | Datos en tránsito | ✅ | Ante cambio de dominio/certificado (revisión trimestral) | Sofía |
+| P7 | **Registro de accesos y auditoría** | Trazabilidad de eventos críticos | ✅ | Monitoreo semanal de logs | Sofía |
+| P8 | **Protección de datos locales** | Tokens en el dispositivo | ✅ | Revisión por release | Ana |
+
+### P1 — Contraseñas robustas
+- **Regla:** mínimo 8 caracteres, con **letra + número + al menos un carácter especial**.
+- **Implementación:** backend `usuarios/validators.py` (`RobustPasswordValidator`) registrado en `AUTH_PASSWORD_VALIDATORS`; `min_length=8` + `validate_password()` en el serializer. App: `security/PasswordValidator.java` en `RegistroActivity` y `FormularioUsuarioActivity`.
+- **Revisión:** pruebas automáticas (`PasswordValidatorTest`, 8 casos) en cada build; verificación manual antes de cada merge a `main`.
+- **Responsable:** Ana.
+
+### P2 — Gestión de secretos
+- **Regla:** ninguna credencial en el código; todo por variables de entorno.
+- **Implementación:** `SECRET_KEY`, `DB_USER/PASSWORD`, `ALLOWED_HOSTS` y CORS se leen con `os.getenv()`; `.env` está en `.gitignore`; se versiona solo `.env_modelo`. La app usa `local.properties` (no versionado) para el `API_BASE_URL`.
+- **Revisión (auditoría):** antes de cada merge a `main` se revisa que no haya secretos agregados.
+- **Responsable:** todo el equipo, con revisión final del Scrum Master.
+
+### P3 — Autenticación JWT
+- **Regla:** autenticación por tokens JWT firmados con expiración acotada.
+- **Implementación:** SimpleJWT — `ACCESS_TOKEN_LIFETIME = 1 h`, `REFRESH_TOKEN_LIFETIME = 1 día`, `ROTATE_REFRESH_TOKENS = True`. La app envía `Authorization: Bearer <token>` con `AuthInterceptor`.
+- **Revisión:** revisión por sprint (parte del video de autenticación).
+- **Responsable:** Jesica.
+
+### P4 — Autorización por roles (RBAC)
+- **Regla:** dos roles — **Administrador** y **Empleado**. El Empleado accede solo a funciones de lectura; las acciones destructivas y de gestión de usuarios son exclusivas del Administrador.
+- **Implementación:** `usuarios/permissions.py` (`IsAdminUser`, `IsAdminOrReadOnly`); `permission_classes` en las vistas; el registro público fuerza rol **Empleado**. En la app, la UI oculta "Eliminar" si `!TokenManager.isAdmin()`.
+- **Revisión:** revisión por sprint.
+- **Responsable:** Jesica.
+
+### P5 — Control de sesiones
+- **Regla:** expiración acotada, renovación automática y cierre limpio.
+- **Implementación:** access 1 h / refresh 1 día con rotación; `AuthInterceptor` renueva ante **401** y reintenta **una** vez; `SplashActivity` + `JwtUtils` validan la expiración al abrir; logout con `TokenManager.clear()`.
+- **Revisión:** revisión por sprint.
+- **Responsable:** Jesica.
+
+### P6 — SSL/TLS + certificate pinning
+- **Regla:** toda la comunicación con la API por HTTPS cifrado; se bloquea HTTP en claro.
+- **Implementación:** `usesCleartextTraffic="false"`, `network_security_config.xml`, `TlsVersion.TLS_1_2`/`TLS_1_3` y `CertificatePinner` (SHA-256 de `librerianazareth.alwaysdata.net`). El backend agrega HSTS desde la plataforma.
+- **Revisión:** ante cambio de dominio o certificado; revisión trimestral.
+- **Responsable:** Sofía.
+
+### P7 — Registro de accesos y auditoría
+- **Regla:** toda acción crítica queda registrada con **fecha/hora, usuario, acción, recurso, resultado, IP y motivo**. Nunca se registran contraseñas ni tokens.
+- **Implementación:** logger `seguridad` → consola + `Backend/logs/seguridad.log`; eventos: `login` (aceptado/rechazado), `registro_usuario`, `edicion_usuario`; además, el manejador global registra `401`/`403`.
+- **Revisión (monitoreo):** revisión **semanal** de `logs/seguridad.log` (intentos fallidos, accesos denegados, errores 500).
+- **Responsable:** Sofía.
+
+### P8 — Protección de datos locales
+- **Regla:** los tokens no se guardan en texto plano y no se permite backup.
+- **Implementación:** `EncryptedSharedPreferences` (AES256-GCM / AES256-SIV); `android:allowBackup="false"`; `minifyEnabled`/`shrinkResources` en release; logging en `NONE` en release.
+- **Revisión:** por release.
+- **Responsable:** Ana.
 
 ---
 
-## Evidencia de Implementación
+## 3. Interrelación Ciberseguridad ↔ Proyecto
 
-### HTTPS + HSTS
+Relación entre los **requerimientos funcionales** del Proyecto Integrador II y las **políticas de seguridad implementadas**. La seguridad no fue solicitada explícitamente, pero forma parte de una práctica profesional.
 
-**Verificación con `curl`:**
+| Requerimiento funcional | Política aplicada | Implementación del proyecto que demuestra la protección |
+|--------------------------|-------------------|-----------------------------------------------------------|
+| **RF-01** Registro de usuario con contraseña | P1 Contraseñas robustas | `RobustPasswordValidator` (backend) + `PasswordValidator` (app); `PasswordValidatorTest` |
+| **RF-02** Inicio de sesión | P3 JWT + P5 Sesiones | SimpleJWT (1 h / 1 día, rotación) + `AuthInterceptor` + `JwtUtils` |
+| **RF-03** Catálogo de productos (lectura) | P4 RBAC + P6 TLS | `IsAdminOrReadOnly`; HTTPS + pinning |
+| **RF-04** Alta/edición/eliminación de productos | P4 RBAC | `IsAdminUser`; UI oculta acciones si no es admin |
+| **RF-05** Gestión de usuarios (admin) | P4 RBAC + P7 Auditoría | Vistas con `IsAdminUser`; `_log_auditoria('edicion_usuario')` |
+| **RF-06** Escaneo de código de barras | P4 RBAC + permisos de cámara | Permiso de cámara acotado; acciones de edición solo admin |
+| **RF-07** Persistencia vía API REST | P6 TLS + P2 Secretos | `API_BASE_URL` en `local.properties`; `DB_*` y `SECRET_KEY` en `.env` |
+| **RF-08** Acceso público (invitado) | P4 RBAC | El registro público fuerza rol **Empleado** (no auto-admin) |
+
+Ejemplo (como pide la consigna): *"ningún requerimiento indica proteger la `SECRET_KEY` de Django, pero esta no debe quedar en el código"* → aquí se resuelve con `os.getenv('SECRET_KEY')` y `.env` en `.gitignore`.
+
+---
+
+## 4. Interrelación Ciberseguridad ↔ Programación
+
+### 4.1 Autenticación (JWT) — elección y fundamentación
+
+Se eligió **JWT (JSON Web Tokens)** mediante **djangorestframework-simplejwt** porque:
+
+- Es **stateless**: el servidor no guarda sesión en memoria, ideal para una API consumida por una app móvil.
+- Permite **access tokens de vida corta** (1 h) con **refresh rotativo** (1 día), reduciendo la ventana de exposición.
+- Incluye **revocación/blacklist** del refresh y claims de rol, lo que habilita el **control de acceso por perfil**.
+- Es el estándar de facto para APIs REST y ya estaba disponible en el stack Django.
+
+**Implementación:** `SIMPLE_JWT` en `Backend/config/settings.py`; endpoints de login/refresh; la app guarda los tokens cifrados y los adjunta en cada petición con `AuthInterceptor`.
+
+### 4.2 Autorización según perfiles y permisos
+
+- Roles: **Administrador** y **Empleado** (grupos de Django).
+- `IsAdminUser` / `IsAdminOrReadOnly` en `usuarios/permissions.py`, aplicados en las vistas.
+- El **registro público** siempre crea un **Empleado**: un usuario común no puede autoasignarse Administrador.
+- Un Empleado no puede eliminar productos/ventas ni listar usuarios; un Administrador sí.
+- La app condiciona la UI con `TokenManager.isAdmin()` (defensa en profundidad, pero la autorización **real** está en el backend).
+
+### 4.3 Integración segura app móvil ↔ backend
+
+- Toda petición autenticada viaja con `Authorization: Bearer <access>`.
+- La app gestiona la **renovación** ante 401 y, si el refresh falla, **redirige al login** sin mostrar datos protegidos.
+- El transporte es **HTTPS con pinning**; se bloquea HTTP en claro.
+- Los tokens viven cifrados en el dispositivo.
+
+### 4.4 Registros, monitoreo y auditoría
+
+Formato del registro (sin datos sensibles):
+
+```
+[fecha] INFO | usuario=<email> | accion=<login|registro_usuario|edicion_usuario>
+         | recurso=<endpoint> | resultado=<aceptado|rechazado> | ip=<ip> | msg=<motivo>
+```
+
+- **Eventos registrados:** login aceptado, login rechazado (motivo: email inexistente / contraseña incorrecta / usuario inactivo), alta de usuario, edición de usuario, y accesos denegados 401/403.
+- **No se registran** contraseñas, tokens ni datos privados innecesarios.
+- **Monitoreo:** revisión **semanal** del archivo por Sofía. Alerta orientativa: >10 logins fallidos en 1 hora.
+- **Auditoría:** revisión **mensual** de las acciones administrativas por Claudia (Scrum Master).
+- **Retención:** mínima 6 meses.
+
+---
+
+## 5. Interrelación Ciberseguridad ↔ Testing
+
+Al menos **1 caso de prueba por integrante**, basado en las políticas de seguridad, con su frecuencia y responsable.
+
+| Caso | Verifica política | Responsable | Frecuencia | Resultado |
+|------|-------------------|-------------|-----------|-----------|
+| **TC-SEC-01** — Control de acceso por roles (RBAC) | P4 | Ana | Por release | NOT RUN |
+| **TC-SEC-02** — Autenticación JWT (sin token / inválido / expirado) | P3, P5 | Jesica | Por release | NOT RUN |
+| **TC-SEC-03** — Almacenamiento y transporte seguro (ofuscación, backup, HTTPS) | P6, P8 | Claudia | Por release | NOT RUN |
+| **TC-SEC-04** — Registro: validación de contraseña y rol forzado | P1, P4 | Sofía | Cada build (auto) + por release | NOT RUN |
+
+> Los casos completos (pasos, resultado esperado, evidencia) están en la **Planilla de Test Cases** y en la **Matriz de Trazabilidad** (ver [página Testing](Testing)).
+>
+> La validación de contraseña (**P1**) se automatizó en `PasswordValidatorTest` (8 casos, JVM).
+
+---
+
+## 6. Matriz de cobertura (estado real a Sprint 2)
+
+Estado verificado del repositorio (no de la planificación). Leyenda: ✅ Hecho · ⚠️ Parcial · ❌ No implementado.
+
+| Política / control | App | Backend | Responsable |
+|--------------------|-----|---------|-------------|
+| Contraseñas fuertes (validación cliente + servidor) | ✅ | ✅ | Ana |
+| Hash PBKDF2 (nunca texto plano) | — | ✅ | Backend |
+| JWT: expiración ≤ 1 h | — | ✅ | Jesica |
+| Refresh token rotativo + blacklist | — | ✅ | Jesica |
+| HTTPS obligatorio + TLS 1.2/1.3 | ✅ | ✅ | Sofía |
+| Certificate pinning | ✅ | — | Ana |
+| Bloqueo de cleartext + `network_security_config` | ✅ | — | Ana |
+| `allowBackup=false` | ✅ | — | Ana |
+| Ofuscación (`minify` + `shrinkResources`) | ✅ | — | Ana |
+| Autorización por rol en cada endpoint | ✅ (UI) | ✅ | Jesica |
+| Registro público fuerza rol Empleado | ✅ | ✅ | Ana |
+| No exponer password en respuestas GET | — | ✅ | Backend |
+| Tokens en `EncryptedSharedPreferences` | ✅ | — | Ana |
+| Validación estricta en servidor | — | ✅ | Backend |
+| CORS restrictivo | — | ✅ | Ana |
+| Gestión de secretos (`.env` / `local.properties`) | ✅ | ✅ | Ana / Sofía |
+| Logging de seguridad (login fallido, 401/403) | — | ✅ | Ana |
+| Auditoría de altas/ediciones de usuario | — | ✅ | Ana |
+| HSTS + headers de seguridad HTTP | — | ✅ | Plataforma (AlwaysData) |
+| Rate limiting / throttling | ❌ | ❌ | Backend |
+| Bloqueo temporal de cuenta | ❌ | ❌ | Backend |
+| Dependency scanning (SCA) en CI | ❌ | ❌ | DevOps |
+| Plan de respuesta a incidentes (runbook) | Documentado | — | Equipo |
+
+---
+
+## 7. Evidencia de implementación
+
+### 7.1 HTTPS + HSTS
 
 ```bash
 curl -I https://librerianazareth.alwaysdata.net/api/productos/
 ```
-
-**Respuesta:**
 ```
 HTTP/2 401
 strict-transport-security: max-age=31536000; includeSubDomains; preload
 x-frame-options: DENY
 x-content-type-options: nosniff
 referrer-policy: same-origin
-cross-origin-opener-policy: same-origin
 ```
 
 **Redirección HTTP → HTTPS:**
-
 ```bash
 curl -I http://librerianazareth.alwaysdata.net/api/productos/
 ```
-
-**Respuesta:**
 ```
 HTTP/1.1 301 Moved Permanently
 location: https://librerianazareth.alwaysdata.net/api/productos/
 ```
 
-### Autorización por rol
+### 7.2 Autorización por rol
 
 | Usuario | Endpoint | Resultado |
 |---------|----------|-----------|
@@ -126,186 +242,87 @@ location: https://librerianazareth.alwaysdata.net/api/productos/
 | Admin | GET `/api/ventas/` | **200 OK** |
 | Sin token | GET `/api/productos/` | **401 Unauthorized** |
 
-### Refresh token rotativo + blacklist
+### 7.3 Refresh token rotativo + blacklist
 
-**Refresh válido:**
-```bash
-curl -X POST https://librerianazareth.alwaysdata.net/api/auth/refresh/ \
-  -H "Content-Type: application/json" \
-  -d '{"refresh": "TOKEN_VALIDO"}'
-```
-**Respuesta:** nuevo `access` + nuevo `refresh` (rota).
-
-**Refresh viejo (blacklisted):**
-```bash
-curl -X POST https://librerianazareth.alwaysdata.net/api/auth/refresh/ \
-  -H "Content-Type: application/json" \
-  -d '{"refresh": "TOKEN_VIEJO"}'
-```
-**Respuesta:**
+Refresh válido → devuelve **nuevo access + nuevo refresh** (rota). Refresh viejo (en blacklist) →:
 ```json
 {"detail":"El token ha sido revocado","code":"token_not_valid"}
 ```
 
-### Secrets management
+### 7.4 Contraseña robusta (P1)
 
-Todas las credenciales se leen desde variables de entorno (`.env`) usando `os.getenv()`. **Ninguna credencial está hardcodeada en el código.**
+`PasswordValidatorTest` — 8 casos (longitud, letra, número, carácter especial y borde de 8 caracteres) en verde en cada build de la app.
+
+### 7.5 Registro de auditoría (P7)
+
+`Backend/logs/seguridad.log` con entradas del tipo:
+```
+[2026-10-12 18:20:31] INFO | usuario=ana@librerianazareth.com | accion=login | recurso=/api/auth/login/ | resultado=aceptado | ip=190.x.x.x | msg=inicio de sesion exitoso
+[2026-10-12 18:21:02] INFO | usuario=desconocido@x.com | accion=login | recurso=/api/auth/login/ | resultado=rechazado | ip=190.x.x.x | msg=email inexistente
+```
+
+### 7.6 Tokens cifrados en el dispositivo (P8)
+
+Verificación con `adb` — los valores de `access_token`/`refresh_token` aparecen **cifrados** (EncryptedSharedPreferences, AES256), no legibles en texto plano.
 
 ---
 
-## Políticas de Seguridad — Reformulación
+## 8. Video explicativo (autenticación y autorización)
 
-### 1. Revisión y Actualización
+**Enlace:**
 
-| Aspecto | Definición |
-|---------|------------|
-| **Frecuencia de revisión** | Trimestral (cada 3 meses) |
-| **Responsable** | Jesica Aramayo (Ciberseguridad) |
-| **Aprobación** | Claudia Farias (Scrum Master) |
-| **Documentación** | Cada revisión se registra en la Wiki con fecha y cambios |
-| **Triggers de revisión extraordinaria** | Nuevo CVE crítico, incidente de seguridad, cambio de infraestructura |
+---
 
-### 2. Monitoreo
+## 9. Aporte por integrante (commits y PRs)
 
-| Aspecto | Definición |
-|---------|------------|
-| **Qué se monitorea** | Logs de acceso, intentos fallidos de login, accesos denegados (403), errores 500 |
-| **Herramientas** | Logs de AlwaysData, `django.request` logger, revisión manual semanal |
-| **Frecuencia** | Revisión semanal de logs |
-| **Responsable** | Sofia Ledesma |
-| **Alertas** | Si hay >10 intentos fallidos de login en 1 hora → revisar |
+### App móvil — [LibreriaNazarethAppMovil](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil)
 
-### 3. Auditoría
+| Integrante | Aporte | Commit |
+|------------|--------|--------|
+| **Ana** | Cifrado de tokens (EncryptedSharedPreferences) + renovación JWT + pinning TLS | [`636d98f`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/636d98f) |
+| **Ana** | Protección de config Android (backup, cleartext, network config, minify) | [`a9dbefc`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/a9dbefc) |
+| **Ana** | Política de contraseña robusta en registro y alta de usuarios | [`451f30c`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/451f30c) |
+| **Ana** | Unitarias de `PasswordValidator` | [`0f7a421`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/0f7a421) |
+| **Jesica** | `AuthInterceptor`: incluye el JWT en cada petición | [`2b5342d`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/2b5342d) |
+| **Jesica** | `TokenManager` para tokens JWT | [`076a3cc`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/076a3cc) |
+| **Jesica** | HTTPS, permiso de cámara, `network_security_config`, `allowBackup=false` | [`2458c8c`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/2458c8c) |
+| **Jesica** | Validar expiración de token en `Splash` | [`c2926d8`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/c2926d8) |
+| **Claudia** | Manejar sesión expirada (401) y sin permisos (403) | [`dff1ff1`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/dff1ff1) |
+| **Sofía** | Ajustes de autenticación y gestión de usuarios | [`d119d74`](https://github.com/Webstars-ispc/LibreriaNazarethAppMovil/commit/d119d74) |
 
-| Aspecto | Definición |
-|---------|------------|
-| **Qué se audita** | Acciones de admin (crear/editar/eliminar productos, usuarios, ventas) |
-| **Frecuencia** | Mensual |
-| **Responsable** | Claudia Farias (Scrum Master) |
-| **Auditoría de backups** | Sofia Ledesma (DevOps) |
-| **Registro** | Log en la Wiki con fecha, acción, usuario, resultado |
-| **Retención** | Mínimo 6 meses |
+### Backend — [LibreriaNazareth](https://github.com/Webstars-ispc/LibreriaNazareth)
 
-### 4. Responsables
+| Integrante | Aporte | Commit |
+|------------|--------|--------|
+| **Ana** | Secretos por variables de entorno, CORS controlado y log de seguridad | [`f4333d3`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/f4333d3) |
+| **Ana** | Política de contraseña robusta y auditoría de accesos | [`0068854`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/0068854) |
+| **Ana** | Registro público con tokens y rol forzado | [`3cbec52`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/3cbec52) |
+| **Ana** | `AbstractBaseUser` + `UsuarioManager` para seguridad | [`38d9922`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/38d9922) |
+| **Jesica** | Expiración de sesión en 1 hora | [`29db62b`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/29db62b) |
+| **Jesica** | Sistema de expiración de sesión con modal de extensión | [`371bcbf`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/371bcbf) |
+| **Jesica** | Roles y CRUD de usuario admin | [`f3655af`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/f3655af) |
+| **Claudia** | Vistas de roles | [`707f58d`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/707f58d) |
+| **Franco** | `.env` agregado a `.gitignore` | [`754a84e`](https://github.com/Webstars-ispc/LibreriaNazareth/commit/754a84e) |
 
-| Rol | Responsable | Tareas |
-|-----|-------------|--------|
-| **Ciberseguridad** | Jesica Aramayo | Implementar políticas, monitoreo, revisión trimestral |
-| **Scrum Master** | Claudia Farias | Aprobar políticas, auditoría mensual |
-| **Backend** | Jesica Aramayo | Mantener `settings.py`, migraciones, permisos |
-| **Mobile** | Anabella Medrano | Seguridad en app (EncryptedSharedPreferences, logs) |
-| **DevOps** | Sofia Ledesma | Secrets management, HTTPS, headers |
+---
 
-### 5. Plan de Respuesta a Incidentes
+## 10. Controles pendientes (Sprint 3)
+
+Documentados como riesgo (ver `Gestion_de_Riesgos` en la página de Testing):
+
+- **Rate limiting / throttling** en login, refresh y registro (anti fuerza bruta / DoS).
+- **Bloqueo temporal de cuenta** tras N intentos fallidos.
+- **Dependency scanning (SCA)** en el pipeline (OWASP Dependency Check / Dependabot).
+- **Cifrado de datos sensibles** en la base (`django-fernet-fields`).
+- **Botón de arrepentimiento, RGPD y términos y condiciones**.
+- **Pen test** y capacitación del equipo en OWASP Mobile Top 10.
+
+### Plan de respuesta a incidentes
 
 | Fase | Acción | Responsable |
 |------|--------|-------------|
-| **Detección** | Identificar el incidente (logs, alertas, reporte) | Sofia |
-| **Contención** | Aislar el sistema afectado (bloquear IP, revocar tokens) | Ana |
-| **Erradicación** | Corregir la causa (parche, cambio de credenciales) | Jesica |
-| **Recuperación** | Restaurar servicio, verificar integridad | Jesica + Clau |
-| **Lecciones aprendidas** | Documentar en Wiki, actualizar políticas | Equipo |
-
----
-
-## Caso de Prueba de Ciberseguridad: CS-01
-
-### Acceso a endpoints protegidos sin autenticación
-
-**Objetivo**: Verificar que la API rechaza requests a endpoints protegidos cuando no hay token JWT válido.
-
-**Clasificación**: Prueba de autenticación/autorización | Severidad: Crítica | OWASP A01:2021
-
-### Pasos de Prueba
-
-| Paso | Acción | Resultado Esperado | Estado |
-|------|--------|-------------------|--------|
-| 1 | Logout de la app (borrar token local) | Token limpiado de SharedPreferences | ✅ |
-| 2 | Intentar GET `/api/productos/` sin header Authorization | **401 Unauthorized** | ✅ |
-| 3 | Intentar POST `/api/productos/` sin token | **401 Unauthorized** | ✅ |
-| 4 | Intentar GET `/api/usuarios/` sin token | **401 Unauthorized** | ✅ |
-| 5 | Intentar DELETE `/api/productos/1/` sin token | **401 Unauthorized** | ✅ |
-| 6 | Login válido → obtener token | Token JWT válido en respuesta | ✅ |
-| 7 | Con token válido → GET `/api/productos/` | **200 OK** + lista productos | ✅ |
-| 8 | Con token usuario no-admin → GET `/api/ventas/` | **403 Forbidden** | ✅ |
-
-### Evidencia
-
-- ✅ Request/Response 401 sin token
-- ✅ Request/Response 200 con token admin
-- ✅ Request/Response 403 con token empleado
-- ✅ Refresh token rotativo probado
-- ✅ Refresh token blacklisted probado
-
-### Criterios de Aceptación
-
-- [x] Sin token → 401 en todos endpoints protegidos
-- [x] Token inválido/expirado → 401
-- [x] Token válido → 200 en endpoints permitidos
-- [x] Usuario sin rol admin → 403 en `/api/ventas/`
-- [x] Token se limpia al logout
-
-## Caso de Prueba de Ciberseguridad: TC-SEC-01
-
-### Tokens JWT guardados cifrados en el dispositivo
-
-**Objetivo**: Verificar que la app móvil almacena los tokens JWT en SharedPreferences cifradas (EncryptedSharedPreferences, AES256-GCM) y no en texto plano.
-
-**Clasificación**: Prueba de almacenamiento seguro | Severidad: Crítica | OWASP A08:2021 - Software and Data Integrity Failures
-
-### Pasos de Prueba
-
-| Paso | Acción | Resultado Esperado | Estado |
-|------|--------|--------------------|--------|
-| 1 | Iniciar sesión en la app con credenciales válidas | Login OK + se guardan access y refresh token | ✅ |
-| 2 | `adb exec-out run-as com.ispc.librerianazareth ls shared_prefs/` | Existe el archivo `auth_prefs.xml` | ✅ |
-| 3 | `adb exec-out run-as com.ispc.librerianazareth cat shared_prefs/auth_prefs.xml` | El archivo se abre y muestra las claves | ✅ |
-| 4 | Inspeccionar el valor de `access_token` en el archivo | El valor está **cifrado** (no legible en texto plano) | ✅ |
-
-### Resultado Obtenido
-
-La app actual (`com.ispc.librerianazareth`, con EncryptedSharedPreferences) almacena los tokens de forma cifrada:
-```
-<map>
-    <string name="AXBDLkV+Soz+mX1smGGhoVPOjMvRSZCZWA==">AXh4aFJGPUQwMByAnDsZOVR5bMED...base64 cifrado...</string>
-    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a90179c1f33b36...</string>
-    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">12880179b6e674e3...</string>
-</map>
-```
-
-### Evidencia
-
-![Captura auth_prefs.xml cifrado](https://i.postimg.cc/d14D5BtC/2026-10-09-(14).png)
-
-### Criterios de Aceptación
-
-- [x] Los valores de los tokens no son legibles en el archivo
-- [x] Los nombres de las claves están cifrados (EncryptedSharedPreferences)
-- [x] El archivo solo es accesible vía `run-as` (usuarios con permiso)
-
----
-
-## Conclusiones y Recomendaciones
-
-### Implementadas ✅
-
-1. **HTTPS obligatorio + HSTS** - Tokens viajan encriptados
-2. **Autorización real en backend por rol** - Empleado no puede listar ventas
-3. **Refresh token rotativo + blacklist** - Detecta token theft
-4. **Secrets management** - Credenciales en `.env`
-5. **Headers de seguridad HTTP** - X-Frame-Options, X-Content-Type-Options, etc.
-
-### Pendientes (Sprint 3)
-
-6. **Rate limiting login + endpoints públicos** - Sin esto, brute force/DoS trivial
-7. **EncryptedSharedPreferences para tokens** - En Android rooted, SharedPreferences se lee fácil
-8. **Auditoría de acciones admin** - Trazabilidad
-9. **Dependency scanning en CI** - Detecta CVE automáticamente
-10. **Logging de seguridad** - Detección de incidentes
-11. **Plan de respuesta a incidentes** - Runbook documentado
-
-### Buenas prácticas continuas
-
-- Code review enfocado en seguridad (checklist OWASP MASVS)
-- Pen test anual
-- Capacitación equipo en OWASP Mobile Top 10
+| Detección | Identificar el incidente (logs, alertas, reporte) | Sofía |
+| Contención | Aislar el sistema afectado (bloquear IP, revocar tokens) | Ana |
+| Erradicación | Corregir la causa (parche, cambio de credenciales) | Jesica |
+| Recuperación | Restaurar servicio y verificar integridad | Jesica + Claudia |
+| Lecciones aprendidas | Documentar en la Wiki y actualizar políticas | Equipo |
