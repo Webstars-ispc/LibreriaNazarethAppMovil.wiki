@@ -10,7 +10,7 @@ Para este proyecto de la Librería Nazareth APP MOVIL, seguimos el marco de trab
 ## Indice de Sprints
 1. [Sprint 1](#Sprint-1)
 2. [Sprint 2](#Sprint-2)
-3. [Sprint 3](#Sprint-3)
+
 
 ***
 
@@ -51,21 +51,21 @@ El equipo realizó una breve charla al medio dia para determinar que el proyecto
 
 ### SPRINT RETROSPECTIVE
 * ¿Qué funcionó bien?: 
-
+La comunicación en el equipo, la distribución de las tareas.
 * ¿Qué no funcionó tan bien?: 
-
+Al momento de realizar las tareas la práctica es escasa sin tiempo para poder alcanzar lo estipulado del sprint, dando lugar a múltiples fallos.
 * Aprendizaje: 
-
+El equipo está consolidándose y alcanzando una nivelación para el desarrollo de las actividades. 
 * Acciones de mejora para el próximo Sprint: 
+En el próximo sprint el objetivo es tratar de profundizar en las prácticas de las actividades junto con los profesores.
 
 ### SPRINT REVIEW
 Durante este sprint se realizaron los siguientes incrementos:
-1. L
-2. r
-3. D 
-4. O
+1. Diseño del Proyecto con sus requerimientos funcionales y no funcionales.
+2. Diseño en Android de la app, con pantallas splash, login, registro, catálogo y contacto, sin conexión a la base de datos.
+3. Ciberseguridad, introducción, diseño de plan de seguridad, autenticación con JWT.
+4. Testeador de Software : diseño de plan de pruebas, con casos de prueba.
 
-### FEEDBACK
 
 
 
