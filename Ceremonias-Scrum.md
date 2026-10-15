@@ -70,5 +70,110 @@ Durante este sprint se realizaron los siguientes incrementos:
 
 
 ***
+# SPRINT 2
+
+## PLANNING
+
+**FECHA: 16/09/2026**
+
+**Participantes:** Jessica, Claudia, Ana y Sofía.
+
+**Temas:** Lectura de tareas pendientes, organización del trabajo y planificación de objetivos.
+
+El equipo dio continuidad al desarrollo del proyecto Librería Nazareth, tomando como referencia los avances realizados durante el Sprint 1. Se organizaron las tareas pendientes y se priorizó el desarrollo de funcionalidades de la aplicación móvil, la integración con el backend, las pruebas de funcionamiento y la documentación técnica.
+
+Se estableció la importancia de mantener una comunicación constante entre los integrantes para compartir avances, resolver dudas y coordinar las actividades necesarias para continuar con el proyecto.
+
+## REUNIONES DE EQUIPO
+
+### 18/09 – Seguimiento del equipo
+
+**Canales:** WhatsApp y Discord.
+
+**Temas:** Organización de tareas y seguimiento de avances.
+
+Se realizó el seguimiento de las tareas asignadas y se compartieron consultas y avances a través de WhatsApp. Se coordinaron las actividades necesarias para dar continuidad al desarrollo de la aplicación.
+
+### 23/09 – Revisión técnica
+
+**Canales:** WhatsApp y Google Meet.
+
+**Temas:** Desarrollo e integración de funcionalidades.
+
+Se revisaron las tareas relacionadas con la aplicación móvil y el backend. Se analizaron las dificultades técnicas detectadas durante el desarrollo y se coordinaron las acciones necesarias para continuar con las pruebas.
+
+### 29/09 – Revisión de avances
+
+**Canales:** WhatsApp y Discord.
+
+**Temas:** Pruebas funcionales y corrección de errores.
+
+Se compartieron los avances del proyecto y se revisaron aspectos que requerían ajustes. Se dio seguimiento a las pruebas de funcionamiento y a las tareas pendientes.
+
+### 05/10 – Reunión de coordinación
+
+**Canales:** WhatsApp y Google Meet.
+
+**Temas:** Revisión de funcionalidades y organización del trabajo.
+
+Se revisaron las funcionalidades desarrolladas y las dificultades detectadas durante las pruebas. Se coordinaron las tareas pendientes y la actualización de la documentación del proyecto.
+
+### 08/10 – Seguimiento y validación
+
+**Canales:** WhatsApp y Discord.
+
+**Temas:** Pruebas, correcciones y documentación.
+
+Se dio seguimiento a las pruebas realizadas y a las correcciones necesarias. También se consideró la importancia de mantener actualizada la documentación técnica y registrar los avances del equipo.
+
+### 11/10 – Documentación y accesibilidad
+
+**Canal:** WhatsApp.
+
+**Temas:** Auditoría de accesibilidad y documentación del proyecto.
+
+Se trabajó en la documentación de la auditoría de accesibilidad de Librería Nazareth. Se registraron las observaciones obtenidas mediante la herramienta de evaluación y las mejoras aplicadas a la interfaz. Asimismo, se incorporó el informe de accesibilidad como evidencia en la Wiki del repositorio.
+
+## SPRINT RETROSPECTIVE
+
+**¿Qué funcionó bien?**
+
+La comunicación continua mediante WhatsApp y las reuniones virtuales por Discord y Google Meet facilitaron el intercambio de información, la coordinación de las tareas y el seguimiento de los avances.
+
+**¿Qué no funcionó tan bien?**
+
+Durante el desarrollo surgieron dificultades técnicas y errores que requirieron revisiones adicionales. Estas situaciones hicieron necesario dedicar tiempo a las pruebas y a la corrección de problemas.
+
+**Aprendizaje**
+
+Se destacó la importancia de mantener una comunicación fluida, realizar pruebas durante el desarrollo, compartir los avances y documentar los problemas detectados y sus soluciones.
+
+**Acciones de mejora para el próximo Sprint**
+
+- Organizar las tareas pendientes y definir prioridades.
+- Registrar los acuerdos y las decisiones importantes.
+- Realizar pruebas periódicas de las funcionalidades.
+- Documentar los errores detectados y las correcciones aplicadas.
+- Mantener actualizada la Wiki y verificar los avances antes de cada entrega.
+
+## SPRINT REVIEW
+
+Durante el Sprint 2 se dio continuidad al desarrollo de Librería Nazareth. Entre los aspectos trabajados y documentados durante esta etapa se incluyen:
+
+- Desarrollo y revisión de funcionalidades de la aplicación móvil.
+- Trabajo de integración con el backend y pruebas de funcionamiento.
+- Revisión de errores y validación de funcionalidades.
+- Auditoría de accesibilidad de la interfaz mediante una herramienta de evaluación.
+- Documentación de las observaciones y de las mejoras aplicadas.
+
+La revisión permite identificar los avances alcanzados y reconocer las tareas que requieren seguimiento en el próximo sprint.
+
+## FEEDBACK
+
+La comunicación entre los integrantes y el uso de herramientas virtuales permitieron compartir información y coordinar el trabajo durante el desarrollo del proyecto.
+
+Como propuesta para el próximo sprint, se plantea continuar fortaleciendo la organización de las tareas, registrar los acuerdos importantes, realizar pruebas de manera periódica y mantener actualizada la documentación técnica.
+
+El equipo continuará trabajando en la mejora de las funcionalidades de Librería Nazareth, la resolución de dificultades y la validación del funcionamiento de la aplicación.
 
 
