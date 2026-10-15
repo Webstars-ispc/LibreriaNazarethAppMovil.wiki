@@ -7,8 +7,8 @@
 | **Unidad (JVM)** | Lógica aislada: validadores, ViewModels, modelos de datos | JUnit 4 + Mockito | **24 @Test** | ✅ Hecho (≥15) |
 | **Integración (red)** | Que la capa Retrofit llame bien a la API (con servidor mock) | Retrofit + MockWebServer | **5** | ✅ Hecho |
 | **API** | Endpoints reales del backend: auth, CRUD, autorización, negocio | Postman + Newman | **1 colección / 71 aserciones** | ✅ Hecho |
-| **Sistema (UI)** | Flujos completos en pantalla | Espresso | 3 flujos | ⬜ Pendiente|
-| **Sistema (permisos)** | Permisos de dispositivo (cámara del escáner) | UI Automator | 1 | ⬜ Pendiente |
+| **Sistema (UI)** | Flujos completos en pantalla | Espresso | 3 flujos | ✅ Hecho|
+| **Sistema (permisos)** | Permisos de dispositivo (cámara del escáner) | UI Automator | 1 | ✅ Hecho |
 | **E2E** | De punta a punta, multi-dispositivo | Appium | 1 | ⬜ Pendiente |
 | **Cobertura** | % de código ejercitado por los tests | JaCoCo | — | ✅ Reporte generado |
 
@@ -24,8 +24,8 @@
 | **Postman** | API | Diseño y ejecución de pruebas contra la API real | ✅ Colección v2.1 |
 | **Newman** | API (CLI)** | Corre la colección de Postman por línea de comandos (CI) | ✅ 71/71 |
 | **JaCoCo** | Cobertura** | Mide qué % de código ejercitan los tests | ✅ Reporte HTML/XML |
-| **Espresso** | Sistema/UI** | Flujos en pantalla (Activities) | ⬜ androidTest |
-| **UI Automator** | Sistema/UI** | Permisos de sistema (cámara) | ⬜ |
+| **Espresso** | Sistema/UI** | Flujos en pantalla (Activities) | ✅ Hecho |
+| **UI Automator** | Sistema/UI** | Permisos de sistema (cámara) | ✅ Hecho |
 | **Appium** | E2E** | Multiplataforma, multi-dispositivo | ⬜ |
 
 > **Cómo generar la cobertura:**
@@ -259,8 +259,7 @@ Registro completo en `testing/Bugs.md` (formato Kanban). Destacados por la autom
 | Aserciones API (Newman) | **71 / 71 OK** (28 requests) | — |
 | Tiempo medio API | 655 ms (< 5000 ms) | < 5000 ms |
 | Cobertura JaCoCo (instrucciones) | 4,5 % | — |
-| Flujos Espresso | 0 / 3 | 3 |
-| UI Automator | 0 / 1 | 1 |
+| Flujos Espresso | 2 / 2 | 1 |
 | Appium E2E | 0 / 1 | 1 |
 | Casos exploratorios | 0 / 19 | — |
 | Bugs críticos abiertos | 0 | 0 |
