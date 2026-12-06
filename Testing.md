@@ -7,8 +7,8 @@
 | **Unidad (JVM)** | Lógica aislada: validadores, ViewModels, modelos de datos | JUnit 4 + Mockito | **24 @Test** | ✅ Hecho (≥15) |
 | **Integración (red)** | Que la capa Retrofit llame bien a la API (con servidor mock) | Retrofit + MockWebServer | **5** | ✅ Hecho |
 | **API** | Endpoints reales del backend: auth, CRUD, autorización, negocio | Postman + Newman | **1 colección / 71 aserciones** | ✅ Hecho |
-| **Sistema (UI)** | 5 tests (1 flujo Login + 4 AccessibilityChecks) | ✅ Hecho
-| **Sistema (permisos)** | Permisos de dispositivo (cámara del escáner) | UI Automator | 1 | ⬜ Pendiente (permiso cámara).
+| **Sistema (UI)** | Flujos en pantalla | Espresso + AccessibilityChecks | **5 tests** (1 login + 4 accessibility) | ✅ Hecho |
+| **Sistema (permisos)** | Permiso de cámara (escáner) | UI Automator | 1 | ⬜ Pendiente |
 | **E2E** | De punta a punta, multi-dispositivo | Appium | 1 | ⬜ Pendiente |
 | **Cobertura** | % de código ejercitado por los tests | JaCoCo | — | ✅ Reporte generado |
 
@@ -25,8 +25,8 @@
 | **Newman** | API (CLI)** | Corre la colección de Postman por línea de comandos (CI) | ✅ 71/71 |
 | **JaCoCo** | Cobertura** | Mide qué % de código ejercitan los tests | ✅ Reporte HTML/XML |
 | **Espresso** | Sistema/UI** | Flujos en pantalla (Activities) | ✅ Hecho |
-| **UI Automator** | Sistema/UI** | Permisos de sistema (cámara) | ✅ Hecho |
-| **Appium** | E2E** | Multiplataforma, multi-dispositivo | ⬜ |
+| **UI Automator** | Sistema/UI** | Permisos de sistema (cámara) |⬜ Pendiente |
+| **Appium** | E2E** | Multiplataforma, multi-dispositivo | ⬜ pendiente |
 
 > **Cómo generar la cobertura:**
 > ```
@@ -133,7 +133,7 @@ newman run tests/api/librerianazareth.postman_collection.json \
 | `ProductoResponse` | 60 % |
 | `Producto` | 5,4 % |
 
-**Clases en 0 % (sin tests):** todas las Activities (`VentaActivity`, `FormularioCatalogoActivity`, `CatalogoActivity`, `VentasActivity`, `FormularioUsuarioActivity`, `RegistroActivity`, `UsuariosActivity`, `LoginActivity`, `MainActivity`). Esto es **esperable**: se cubren con **Espresso** (pendiente, §5.4). La cobertura subirá al ejecutar los tests de UI.
+**Clases en 0 % (sin tests):** todas las Activities (`VentaActivity`, `FormularioCatalogoActivity`, `CatalogoActivity`, `VentasActivity`, `FormularioUsuarioActivity`, `RegistroActivity`, `UsuariosActivity`, `LoginActivity`, `MainActivity`). Esto es **esperable**: la base de UI con Espresso/AccessibilityChecks ya existe (ver 5.4); faltan más flujos y cubrir permisos/E2E (UI Automator/Appium) para aumentar cobertura.
 
 > **Lectura:** el % es bajo porque la mayor parte del código son Activities de UI aún no testeadas. La **lógica de negocio y validadores** (lo crítico para reglas y seguridad) sí está bien cubierta.
 
@@ -261,12 +261,12 @@ Registro completo en `testing/Bugs.md` (formato Kanban). Destacados por la autom
 | Aserciones API (Newman) | **71 / 71 OK** (28 requests) | — |
 | Tiempo medio API | 655 ms (< 5000 ms) | < 5000 ms |
 | Cobertura JaCoCo (instrucciones) | 4,5 % | — |
-| Flujos Espresso | 5 | 1 |
+|Tests instrumentados (Espresso/Accessibility) | **5** | 1 |
 | Appium E2E | 0 / 1 | 1 |
 | Casos exploratorios | 0 / 19 | — |
 | Bugs críticos abiertos | 0 | 0 |
 | Bugs mayores abiertos | 2 (API-01, API-02) | — |
-| **Estado general** | 🟡 Automatización de API ✅ / UI pendiente | — |
+|🟡 API/UI base automatizada ✅ / faltan UI Automator (cámara) y Appium E2E.|
 
 ---
 
