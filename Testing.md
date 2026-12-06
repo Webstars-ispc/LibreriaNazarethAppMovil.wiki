@@ -7,8 +7,8 @@
 | **Unidad (JVM)** | Lógica aislada: validadores, ViewModels, modelos de datos | JUnit 4 + Mockito | **24 @Test** | ✅ Hecho (≥15) |
 | **Integración (red)** | Que la capa Retrofit llame bien a la API (con servidor mock) | Retrofit + MockWebServer | **5** | ✅ Hecho |
 | **API** | Endpoints reales del backend: auth, CRUD, autorización, negocio | Postman + Newman | **1 colección / 71 aserciones** | ✅ Hecho |
-| **Sistema (UI)** | Flujos completos en pantalla | Espresso | 3 flujos | ✅ Hecho|
-| **Sistema (permisos)** | Permisos de dispositivo (cámara del escáner) | UI Automator | 1 | ✅ Hecho |
+| **Sistema (UI)** | 5 tests (1 flujo Login + 4 AccessibilityChecks) | ✅ Hecho
+| **Sistema (permisos)** | Permisos de dispositivo (cámara del escáner) | UI Automator | 1 | ⬜ Pendiente (permiso cámara).
 | **E2E** | De punta a punta, multi-dispositivo | Appium | 1 | ⬜ Pendiente |
 | **Cobertura** | % de código ejercitado por los tests | JaCoCo | — | ✅ Reporte generado |
 
@@ -97,14 +97,16 @@ newman run tests/api/librerianazareth.postman_collection.json \
 ```
 *(En PowerShell las comillas del `--reporters` son obligatorias.)*
 
-### 5.4 Pendientes (requieren dispositivo/emulador)
+### 5.4 UI automatizada (instrumentados) + pendientes
 
-| Tipo | Herramienta | Responsable | Nota |
-|------|-------------|-------------|------|
-| Sistema (3 flujos) | Espresso | Jesica | `app/src/androidTest/` aún no existe |
-| Sistema (permisos) | UI Automator | — | **Obligatorio**: permiso de cámara del escáner |
-| E2E | Appium | — | **Obligatorio** |
+**Implementado (`app/src/androidTest/`, 5 tests):**
+- `LoginTest` (1) — flujo crítico login (Espresso + POM `LoginScreen/MainScreen`).
+- `LoginAccessibilityTest`, `MainAccessibilityTest`, `CatalogoAccessibilityTest`, `RegistroAccessibilityTest` (4) — `AccessibilityChecks`.
 
+| Pendiente | Herramienta | Responsable | Nota |
+|-----------|-------------|-------------|------|
+| Permiso cámara (escáner) | UI Automator | — | **Obligatorio** |
+| E2E multi-dispositivo | Appium | — | **Obligatorio** |
 ---
 
 ## 6. Cobertura de código — JaCoCo
@@ -259,7 +261,7 @@ Registro completo en `testing/Bugs.md` (formato Kanban). Destacados por la autom
 | Aserciones API (Newman) | **71 / 71 OK** (28 requests) | — |
 | Tiempo medio API | 655 ms (< 5000 ms) | < 5000 ms |
 | Cobertura JaCoCo (instrucciones) | 4,5 % | — |
-| Flujos Espresso | 2 / 2 | 1 |
+| Flujos Espresso | 5 | 1 |
 | Appium E2E | 0 / 1 | 1 |
 | Casos exploratorios | 0 / 19 | — |
 | Bugs críticos abiertos | 0 | 0 |
