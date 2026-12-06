@@ -266,7 +266,7 @@ Registro completo en `testing/Bugs.md` (formato Kanban). Destacados por la autom
 | Casos exploratorios | 0 / 19 | — |
 | Bugs críticos abiertos | 0 | 0 |
 | Bugs mayores abiertos | 2 (API-01, API-02) | — |
-|🟡 API/UI base automatizada ✅ / faltan UI Automator (cámara) y Appium E2E.|
+|🟡 API/UI base automatizada ✅ / faltan UI Automator (cámara) y Appium E2E.| -|
 
 ---
 
